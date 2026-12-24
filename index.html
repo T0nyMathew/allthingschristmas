@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#100D25" />
+  <title>Rapunzel with Short Hair — A Christmas Surprise</title>
+  <meta name="description" content="Somewhere, in a little corner of winter, a Christmas surprise awaits — floating lanterns, three hidden gifts, and a special letter." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- WhatsApp / Open Graph Social Sharing Metadata
+       Replace YOUR_GITHUB_USERNAME and YOUR_REPO_NAME with your live GitHub Pages URL. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rapunzel with Short Hair — A Christmas Surprise" />
+  <meta property="og:description" content="A little invitation to a world of floating lanterns, hidden gifts, memories, and magic." />
+  <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/" />
+  <meta property="og:image" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A glowing purple winter night sky with floating golden lanterns, a Christmas tree, and Rapunzel with short hair." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rapunzel with Short Hair — A Christmas Surprise" />
+  <meta name="twitter:description" content="Tap to open your enchanted Christmas invitation, unwrap three gifts, and read a special letter." />
+  <meta name="twitter:image" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/preview.png" />
+
+  <!-- Modular Stylesheets (100% local, zero external fonts or CDNs) -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/invitation.css" />
+  <link rel="stylesheet" href="./css/christmas-world.css" />
+  <link rel="stylesheet" href="./css/gift-box.css" />
+  <link rel="stylesheet" href="./css/mailbox.css" />
+  <link rel="stylesheet" href="./css/letter.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-note">
+      <p>Please enable JavaScript to open your interactive Christmas invitation, unwrap the three gifts, and read your letter.</p>
+    </div>
+  </noscript>
+
+  <!-- Screen Reader Live Region -->
+  <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Persistent Minimal HUD -->
+  <header class="hud" aria-label="Experience controls">
+    <div class="hud-brand" id="hudBrand">
+      <span class="hud-eyebrow">An Enchanted Christmas</span>
+      <span class="hud-title">Rapunzel with Short Hair</span>
+    </div>
+    <button
+      type="button"
+      id="musicToggle"
+      class="music-btn"
+      aria-pressed="false"
+      aria-label="Turn background music on"
+    >
+      <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="musicLabel">Music: Off</span>
+    </button>
+  </header>
+
+  <!-- Falling Snow & Golden Dust Canvas -->
+  <canvas id="magicCanvas" class="magic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Golden Light Bloom Transition Layer -->
+  <div id="goldenBloom" class="golden-bloom" aria-hidden="true"></div>
+
+  <!-- ==================== 1. SEALED INVITATION SCREEN ==================== -->
+  <section
+    id="invitationScreen"
+    class="invitation-screen"
+    aria-label="Sealed Christmas invitation"
+  >
+    <div class="invitation-stars" aria-hidden="true"></div>
+    <div class="invitation-inner">
+      <div class="invitation-crest" aria-hidden="true">
+        <img src="./assets/illustrations/snowflake.svg" alt="" width="18" height="18" />
+        <span>Christmas Invitation</span>
+        <img src="./assets/illustrations/snowflake.svg" alt="" width="18" height="18" />
+      </div>
+
+      <h1 class="invitation-heading">Somewhere, in a little corner of winter, a Christmas surprise awaits.</h1>
+      <p class="invitation-sub">A little invitation to a world of lights, memories and magic.</p>
+
+      <button
+        type="button"
+        id="openInvitationBtn"
+        class="envelope-btn"
+        aria-expanded="false"
+        aria-label="Open sealed Christmas invitation envelope"
+      >
+        <span class="envelope-aura" aria-hidden="true"></span>
+        <span class="envelope" aria-hidden="true">
+          <span class="envelope-back"></span>
+          <span class="envelope-glow-core"></span>
+
+          <span class="envelope-card">
+            <span class="card-kicker">You are invited</span>
+            <span class="card-title">Rapunzel with Short Hair</span>
+            <span class="card-spark">&#10022; &#10022; &#10022;</span>
+          </span>
+
+          <span class="envelope-pocket"></span>
+          <svg class="envelope-trim" viewBox="0 0 320 214" preserveAspectRatio="none">
+            <rect x="6" y="6" width="308" height="202" rx="6" fill="none" stroke="rgba(233,201,135,0.58)" stroke-width="1.2" />
+            <path d="M4 210 L160 94 L316 210" fill="none" stroke="rgba(184,139,62,0.55)" stroke-width="1.3" />
+          </svg>
+
+          <span class="envelope-flap">
+            <span class="envelope-flap-face"></span>
+            <svg class="envelope-flap-gold" viewBox="0 0 320 124" preserveAspectRatio="none">
+              <path d="M4 2 L160 120 L316 2" fill="none" stroke="rgba(184,139,62,0.75)" stroke-width="1.8" />
+            </svg>
+          </span>
+
+          <span class="wax-seal-wrap">
+            <img class="wax-seal-half wax-seal-left" src="./assets/illustrations/wax-seal.svg" alt="" width="72" height="72" />
+            <img class="wax-seal-half wax-seal-right" src="./assets/illustrations/wax-seal.svg" alt="" width="72" height="72" />
+          </span>
+        </span>
+      </button>
+
+      <div class="invitation-hint" aria-hidden="true">
+        <span>&#10022;</span>
+        <span>Tap the wax seal to open</span>
+        <span>&#10022;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ENCHANTED CHRISTMAS WORLD ==================== -->
+  <main id="christmasWorld" class="christmas-world" aria-label="Enchanted Christmas world">
+    <div class="world-backdrop" aria-hidden="true">
+      <div class="moon-wrap">
+        <div class="moon-halo"></div>
+        <div class="moon-disc"></div>
+      </div>
+      <div class="night-mist"></div>
+    </div>
+
+    <!-- Floating Golden Sky Lanterns (populated by app.js) -->
+    <div id="lanternLayer" class="lantern-layer" aria-hidden="true"></div>
+
+    <!-- Distant Purple Mountains, Subtle Kingdom Tower, Pine Forest & Snowy Ground -->
+    <svg class="landscape-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2E1C52" />
+          <stop offset="100%" stop-color="#191033" />
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#20143D" />
+          <stop offset="100%" stop-color="#130B28" />
+        </linearGradient>
+        <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EAE2FA" />
+          <stop offset="32%" stop-color="#CFC2EC" />
+          <stop offset="100%" stop-color="#8A76B5" />
+        </linearGradient>
+      </defs>
+
+      <!-- Distant misty ridge -->
+      <path d="M0 198 Q220 96 460 168 T960 140 T1440 162 L1440 420 L0 420 Z" fill="url(#hillFar)" opacity="0.82" />
+
+      <!-- Subtle distant Tangled-inspired fairytale tower silhouette -->
+      <g transform="translate(268 128)" opacity="0.78">
+        <rect x="-10" y="0" width="20" height="58" fill="#1F133A" />
+        <rect x="-13" y="-8" width="26" height="12" fill="#231640" />
+        <path d="M-16 -8 L0 -36 L16 -8 Z" fill="#180E30" />
+        <rect x="-3" y="-3" width="6" height="7" rx="3" fill="#FFDCA0" opacity="0.92" />
+        <circle cx="0" cy="0" r="11" fill="#FFDCA0" opacity="0.18" />
+      </g>
+
+      <!-- Mid ridge & distant evergreen forest silhouettes -->
+      <path d="M0 245 Q310 175 680 232 T1440 205 L1440 420 L0 420 Z" fill="url(#hillMid)" />
+      <g fill="#120B26">
+        <path d="M70 250 L84 196 L98 250 Z M104 246 L120 182 L136 246 Z M142 252 L156 206 L170 252 Z" />
+        <path d="M1230 236 L1246 178 L1262 236 Z M1270 234 L1290 164 L1310 234 Z M1318 240 L1334 188 L1350 240 Z M1362 246 L1382 176 L1402 246 Z" />
+        <path d="M402 240 L414 198 L426 240 Z M1020 244 L1035 194 L1050 244 Z M1058 242 L1074 186 L1090 242 Z" />
+      </g>
+
+      <!-- Rolling snowy clearing -->
+      <path d="M0 295 Q340 256 720 278 T1440 264 L1440 420 L0 420 Z" fill="#C2B4E0" opacity="0.35" />
+      <path d="M0 308 Q360 274 720 292 T1440 282 L1440 420 L0 420 Z" fill="url(#snowGround)" opacity="0.28" />
+      <path d="M0 308 Q360 274 720 292 T1440 282" fill="none" stroke="#F7F4FF" stroke-width="2" opacity="0.52" />
+    </svg>
+
+    <!-- Subtle Rapunzel with Short Hair Silhouette on the Left Snowy Edge -->
+    <svg class="rapunzel-figure" viewBox="0 0 110 175" width="90" height="145" aria-hidden="true">
+      <defs>
+        <radialGradient id="rapLanGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.95" />
+          <stop offset="40%" stop-color="#FFDCA0" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#E9C987" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="rapLanBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF8E6" />
+          <stop offset="100%" stop-color="#D99843" />
+        </linearGradient>
+      </defs>
+      <circle class="figure-lantern-glow" cx="84" cy="56" r="24" fill="url(#rapLanGlow)" />
+      <ellipse cx="44" cy="166" rx="34" ry="6" fill="#0B071C" opacity="0.5" />
+      <path d="M32 68 C26 102, 12 138, 8 166 L80 166 C72 138, 60 102, 54 68 Z" fill="#2A1949" />
+      <path d="M37 72 C34 102, 26 138, 22 166 L58 166 C56 136, 51 102, 48 72 Z" fill="#3E2668" />
+      <path d="M54 68 C61 102, 70 134, 79 165" fill="none" stroke="#FFDCA0" stroke-width="1.6" opacity="0.55" />
+      <path d="M52 64 Q66 60 80 44" stroke="#2A1949" stroke-width="8" stroke-linecap="round" fill="none" />
+      <line x1="81" y1="45" x2="84" y2="52" stroke="#E9C987" stroke-width="1.2" />
+      <path d="M76 52 Q84 49 92 52 L90 70 Q84 73 78 70 Z" fill="url(#rapLanBody)" stroke="#FFDCA0" stroke-width="0.8" />
+      <ellipse cx="84" cy="61" rx="3.8" ry="5" fill="#FFFDF5" opacity="0.95" />
+      <path d="M26 76 Q44 56 60 72 L62 84 Q44 76 23 84 Z" fill="#4D307A" stroke="#E9C987" stroke-width="0.9" stroke-opacity="0.55" />
+      <rect x="40" y="45" width="7" height="17" fill="#311D3D" />
+      <ellipse cx="44" cy="38" rx="9.5" ry="11.5" transform="rotate(-12 44 38)" fill="#311D3D" />
+      <!-- Short wavy chestnut-brown bob -->
+      <path d="M33 36 C32 24, 41 18, 50 21 C56 24, 57 31, 53 35 C50 31, 45 30, 41 34 C39 40, 43 47, 39 53 C31 51, 25 45, 29 38 Z" fill="#523029" stroke="#E9C987" stroke-width="0.9" stroke-opacity="0.5" />
+      <path d="M49 30 C54 34, 54 41, 51 46" fill="none" stroke="#FFDCA0" stroke-width="1.4" stroke-linecap="round" opacity="0.82" />
+    </svg>
+
+    <!-- Main Interactive Stage: Tree, EXACTLY 3 Gifts, 1 Mailbox -->
+    <div class="scene-stage">
+      <div class="scene-composition">
+        <!-- Centerpiece Large Christmas Tree -->
+        <div class="tree-wrapper">
+          <svg class="tree-svg" viewBox="0 0 420 500" width="420" height="500" role="img" aria-label="A tall enchanted Christmas tree glowing with snow, golden garlands, ornaments, and multicoloured fairy lights">
+  <defs>
+    <linearGradient id="pineDeep" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E5245"/><stop offset="50%" stop-color="#12362E"/><stop offset="100%" stop-color="#0A201C"/></linearGradient>
+    <linearGradient id="pineDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#235F50"/><stop offset="55%" stop-color="#154036"/><stop offset="100%" stop-color="#0C2620"/></linearGradient>
+    <linearGradient id="pineMid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2A6D5C"/><stop offset="52%" stop-color="#1A4C40"/><stop offset="100%" stop-color="#0F2D26"/></linearGradient>
+    <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#35826D"/><stop offset="55%" stop-color="#215B4B"/><stop offset="100%" stop-color="#12362E"/></linearGradient>
+    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A1811"/><stop offset="45%" stop-color="#563525"/><stop offset="100%" stop-color="#24130D"/></linearGradient>
+    <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="62%" stop-color="#F7F4FF"/><stop offset="100%" stop-color="#CEC1E8"/></linearGradient>
+    <radialGradient id="starHaloGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFDF4" stop-opacity="0.92"/><stop offset="32%" stop-color="#FFDCA0" stop-opacity="0.52"/><stop offset="100%" stop-color="#E9C987" stop-opacity="0"/></radialGradient>
+    <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF8E2"/><stop offset="50%" stop-color="#FFDCA0"/><stop offset="100%" stop-color="#C9943E"/></linearGradient>
+    <linearGradient id="garlandGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B98738"/><stop offset="50%" stop-color="#FFF0C8"/><stop offset="100%" stop-color="#C9943E"/></linearGradient>
+  </defs>
+  <!-- Ground contact shadow & snow mound -->
+  <ellipse cx="210" cy="466" rx="156" ry="22" fill="#080417" opacity="0.65"/>
+  <ellipse cx="210" cy="458" rx="76" ry="15" fill="#DDD3F2" opacity="0.88"/>
+  <!-- Trunk -->
+  <path d="M192 410 L228 410 L234 462 L186 462 Z" fill="url(#trunkGrad)" stroke="#1E100A" stroke-width="1"/>
+  <path d="M210 165 Q307.4 308.9 378 422 Q327.6 442 283.9 425 Q243.6 447 210 428 Q176.4 447 136.1 425 Q92.4 442 42 422 Q112.6 308.9 210 165 Z" fill="url(#pineDeep)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M55.4 421 Q89.0 432 122.6 423 Q163.0 436 196.6 425 Q233.5 436 270.5 424 Q317.5 435 364.6 421" fill="none" stroke="url(#snowCap)" stroke-width="6.5" stroke-linecap="round" opacity="0.82"/>
+  <ellipse cx="210" cy="372" rx="127.3" ry="14" fill="#071915" opacity="0.34"/>
+  <path d="M210 140 Q295.8 266.6 358 366 Q313.6 386 275.1 369 Q239.6 391 210 372 Q180.4 391 144.9 369 Q106.4 386 62 366 Q124.2 266.6 210 140 Z" fill="url(#pineMid)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M73.8 365 Q103.4 376 133.0 367 Q168.6 380 198.2 369 Q230.7 380 263.3 368 Q304.7 379 346.2 365" fill="none" stroke="url(#snowCap)" stroke-width="6.0" stroke-linecap="round" opacity="0.82"/>
+  <ellipse cx="210" cy="316" rx="108.4" ry="14" fill="#071915" opacity="0.34"/>
+  <path d="M210 118 Q283.1 225.5 336 310 Q298.2 330 265.4 313 Q235.2 335 210 316 Q184.8 335 154.6 313 Q121.8 330 84 310 Q136.9 225.5 210 118 Z" fill="url(#pineDark)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M94.1 309 Q119.3 320 144.5 311 Q174.7 324 199.9 313 Q227.6 324 255.4 312 Q290.6 323 325.9 309" fill="none" stroke="url(#snowCap)" stroke-width="5.6" stroke-linecap="round" opacity="0.82"/>
+  <ellipse cx="210" cy="262" rx="87.7" ry="14" fill="#071915" opacity="0.34"/>
+  <path d="M210 98 Q269.2 186.5 312 256 Q281.4 276 254.9 259 Q230.4 281 210 262 Q189.6 281 165.1 259 Q138.6 276 108 256 Q150.8 186.5 210 98 Z" fill="url(#pineMid)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M116.2 255 Q136.6 266 157.0 257 Q181.4 270 201.8 259 Q224.3 270 246.7 258 Q275.3 269 303.8 255" fill="none" stroke="url(#snowCap)" stroke-width="5.2" stroke-linecap="round" opacity="0.82"/>
+  <ellipse cx="210" cy="210" rx="67.1" ry="14" fill="#071915" opacity="0.34"/>
+  <path d="M210 80 Q255.2 149.4 288 204 Q264.6 224 244.3 207 Q225.6 229 210 210 Q194.4 229 175.7 207 Q155.4 224 132 204 Q164.8 149.4 210 80 Z" fill="url(#pineLight)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M138.2 203 Q153.8 214 169.4 205 Q188.2 218 203.8 207 Q220.9 218 238.1 206 Q259.9 217 281.8 203" fill="none" stroke="url(#snowCap)" stroke-width="4.7" stroke-linecap="round" opacity="0.82"/>
+  <ellipse cx="210" cy="162" rx="46.4" ry="14" fill="#071915" opacity="0.34"/>
+  <path d="M210 65 Q241.3 116.0 264 156 Q247.8 176 233.8 159 Q220.8 181 210 162 Q199.2 181 186.2 159 Q172.2 176 156 156 Q178.7 116.0 210 65 Z" fill="url(#pineMid)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M160.3 155 Q171.1 166 181.9 157 Q194.9 170 205.7 159 Q217.6 170 229.4 158 Q244.6 169 259.7 155" fill="none" stroke="url(#snowCap)" stroke-width="4.2" stroke-linecap="round" opacity="0.82"/>
+  <ellipse cx="210" cy="120" rx="29.2" ry="14" fill="#071915" opacity="0.34"/>
+  <path d="M210 54 Q229.7 87.6 244 114 Q233.8 134 225.0 117 Q216.8 139 210 120 Q203.2 139 195.0 117 Q186.2 134 176 114 Q190.3 87.6 210 54 Z" fill="url(#pineLight)" stroke="#0B221D" stroke-width="1"/>
+  <path d="M178.7 113 Q185.5 124 192.3 115 Q200.5 128 207.3 117 Q214.8 128 222.2 116 Q231.8 127 241.3 113" fill="none" stroke="url(#snowCap)" stroke-width="3.8" stroke-linecap="round" opacity="0.82"/>
+  <path d="M168 128 Q210 152 252 134" fill="none" stroke="url(#garlandGold)" stroke-width="2.5" opacity="0.88"/>
+  <path d="M172 133 Q210 158 248 139" fill="none" stroke="#FFE8B6" stroke-width="1.4" stroke-dasharray="1.5 9" stroke-linecap="round" opacity="0.82"/>
+  <path d="M146 178 Q211 212 276 184" fill="none" stroke="url(#garlandGold)" stroke-width="2.5" opacity="0.88"/>
+  <path d="M150 183 Q211 218 272 189" fill="none" stroke="#FFE8B6" stroke-width="1.4" stroke-dasharray="1.5 9" stroke-linecap="round" opacity="0.82"/>
+  <path d="M124 232 Q211 268 298 236" fill="none" stroke="url(#garlandGold)" stroke-width="2.5" opacity="0.88"/>
+  <path d="M128 237 Q211 274 294 241" fill="none" stroke="#FFE8B6" stroke-width="1.4" stroke-dasharray="1.5 9" stroke-linecap="round" opacity="0.82"/>
+  <path d="M98 290 Q212 334 326 296" fill="none" stroke="url(#garlandGold)" stroke-width="2.5" opacity="0.88"/>
+  <path d="M102 295 Q212 340 322 301" fill="none" stroke="#FFE8B6" stroke-width="1.4" stroke-dasharray="1.5 9" stroke-linecap="round" opacity="0.82"/>
+  <path d="M68 354 Q212 404 356 360" fill="none" stroke="url(#garlandGold)" stroke-width="2.5" opacity="0.88"/>
+  <path d="M72 359 Q212 410 352 365" fill="none" stroke="#FFE8B6" stroke-width="1.4" stroke-dasharray="1.5 9" stroke-linecap="round" opacity="0.82"/>
+  <rect x="192.5" y="106.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="194" cy="114" r="5.2" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="192.3" cy="112.3" r="1.6" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="222.5" y="128.5" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="224" cy="136" r="5.5" fill="#A62D48" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="222.2" cy="134.2" r="1.6" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="176.5" y="157.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="178" cy="166" r="6.2" fill="#8761C4" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="176.0" cy="164.0" r="1.9" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="216.5" y="168.0" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="218" cy="176" r="6.0" fill="#F7F4FF" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="216.1" cy="174.1" r="1.8" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="244.5" y="181.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="246" cy="190" r="6.2" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="244.0" cy="188.0" r="1.9" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="156.5" y="215.0" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="158" cy="224" r="7.0" fill="#B02F4B" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="155.8" cy="221.8" r="2.1" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="196.5" y="229.2" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="198" cy="238" r="6.8" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="195.8" cy="235.8" r="2.0" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="234.5" y="219.4" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="236" cy="228" r="6.6" fill="#A88BD2" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="233.9" cy="225.9" r="2.0" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="264.5" y="235.2" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="266" cy="244" r="6.8" fill="#F7F4FF" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="263.8" cy="241.8" r="2.0" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="132.5" y="272.5" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="134" cy="282" r="7.5" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="131.6" cy="279.6" r="2.2" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="172.5" y="292.2" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="174" cy="302" r="7.8" fill="#8F2640" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="171.5" cy="299.5" r="2.3" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="218.5" y="282.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="220" cy="292" r="7.2" fill="#6E4AA8" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="217.7" cy="289.7" r="2.2" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="258.5" y="296.4" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="260" cy="306" r="7.6" fill="#FFDCA0" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="257.6" cy="303.6" r="2.3" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="292.5" y="276.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="294" cy="286" r="7.2" fill="#A62D48" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="291.7" cy="283.7" r="2.2" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="108.5" y="333.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="110" cy="344" r="8.2" fill="#7C58B8" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="107.4" cy="341.4" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="152.5" y="356.0" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="154" cy="366" r="8.0" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="151.4" cy="363.4" r="2.4" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="202.5" y="345.6" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="204" cy="356" r="8.4" fill="#A62D48" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="201.3" cy="353.3" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="248.5" y="357.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="250" cy="368" r="8.2" fill="#F7F4FF" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="247.4" cy="365.4" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="292.5" y="342.0" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="294" cy="352" r="8.0" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="291.4" cy="349.4" r="2.4" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="324.5" y="356.4" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="326" cy="366" r="7.6" fill="#8F2640" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="323.6" cy="363.6" r="2.3" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="84.5" y="393.6" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="86" cy="404" r="8.4" fill="#E9C987" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="83.3" cy="401.3" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="140.5" y="401.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="142" cy="412" r="8.2" fill="#A88BD2" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="139.4" cy="409.4" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="272.5" y="403.5" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="274" cy="414" r="8.5" fill="#B02F4B" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="271.3" cy="411.3" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <rect x="334.5" y="397.8" width="3" height="3" rx="0.8" fill="#E9C987"/>
+  <circle cx="336" cy="408" r="8.2" fill="#FFDCA0" stroke="rgba(16,13,37,0.35)" stroke-width="0.6"/>
+  <circle cx="333.4" cy="405.4" r="2.5" fill="#FFFFFF" opacity="0.72"/>
+  <circle class="rgb-halo" cx="206" cy="92" r="11" fill="#FFDCA0" style="--dur:2.93s;--delay:-2.24s;"/>
+  <circle class="rgb-bulb" cx="206" cy="92" r="3.6" fill="#FFDCA0" style="--dur:2.93s;--delay:-2.24s;"/>
+  <circle cx="205.2" cy="91.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="218" cy="108" r="11" fill="#FF5468" style="--dur:4.03s;--delay:-0.63s;"/>
+  <circle class="rgb-bulb" cx="218" cy="108" r="3.6" fill="#FF5468" style="--dur:4.03s;--delay:-0.63s;"/>
+  <circle cx="217.2" cy="107.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="188" cy="128" r="11" fill="#5CAEFF" style="--dur:2.89s;--delay:-3.5s;"/>
+  <circle class="rgb-bulb" cx="188" cy="128" r="3.6" fill="#5CAEFF" style="--dur:2.89s;--delay:-3.5s;"/>
+  <circle cx="187.2" cy="127.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="208" cy="146" r="11" fill="#57E298" style="--dur:4.28s;--delay:-2.0s;"/>
+  <circle class="rgb-bulb" cx="208" cy="146" r="3.6" fill="#57E298" style="--dur:4.28s;--delay:-2.0s;"/>
+  <circle cx="207.2" cy="145.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="234" cy="152" r="11" fill="#FF7DC6" style="--dur:4.79s;--delay:-2.03s;"/>
+  <circle class="rgb-bulb" cx="234" cy="152" r="3.6" fill="#FF7DC6" style="--dur:4.79s;--delay:-2.03s;"/>
+  <circle cx="233.2" cy="151.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="172" cy="186" r="11" fill="#BA7EFF" style="--dur:4.65s;--delay:-1.04s;"/>
+  <circle class="rgb-bulb" cx="172" cy="186" r="3.6" fill="#BA7EFF" style="--dur:4.65s;--delay:-1.04s;"/>
+  <circle cx="171.2" cy="185.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="194" cy="198" r="11" fill="#FFDCA0" style="--dur:4.7s;--delay:-1.86s;"/>
+  <circle class="rgb-bulb" cx="194" cy="198" r="3.6" fill="#FFDCA0" style="--dur:4.7s;--delay:-1.86s;"/>
+  <circle cx="193.2" cy="197.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="226" cy="196" r="11" fill="#FF5468" style="--dur:3.27s;--delay:-1.74s;"/>
+  <circle class="rgb-bulb" cx="226" cy="196" r="3.6" fill="#FF5468" style="--dur:3.27s;--delay:-1.74s;"/>
+  <circle cx="225.2" cy="195.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="254" cy="178" r="11" fill="#5CAEFF" style="--dur:2.91s;--delay:-0.82s;"/>
+  <circle class="rgb-bulb" cx="254" cy="178" r="3.6" fill="#5CAEFF" style="--dur:2.91s;--delay:-0.82s;"/>
+  <circle cx="253.2" cy="177.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="146" cy="214" r="11" fill="#57E298" style="--dur:3.86s;--delay:-0.83s;"/>
+  <circle class="rgb-bulb" cx="146" cy="214" r="3.6" fill="#57E298" style="--dur:3.86s;--delay:-0.83s;"/>
+  <circle cx="145.2" cy="213.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="168" cy="246" r="11" fill="#FF7DC6" style="--dur:4.52s;--delay:-1.44s;"/>
+  <circle class="rgb-bulb" cx="168" cy="246" r="3.6" fill="#FF7DC6" style="--dur:4.52s;--delay:-1.44s;"/>
+  <circle cx="167.2" cy="245.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="208" cy="256" r="11" fill="#BA7EFF" style="--dur:3.19s;--delay:-3.37s;"/>
+  <circle class="rgb-bulb" cx="208" cy="256" r="3.6" fill="#BA7EFF" style="--dur:3.19s;--delay:-3.37s;"/>
+  <circle cx="207.2" cy="255.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="244" cy="252" r="11" fill="#FFDCA0" style="--dur:5.34s;--delay:-0.32s;"/>
+  <circle class="rgb-bulb" cx="244" cy="252" r="3.6" fill="#FFDCA0" style="--dur:5.34s;--delay:-0.32s;"/>
+  <circle cx="243.2" cy="251.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="278" cy="224" r="11" fill="#FF5468" style="--dur:4.85s;--delay:-0.0s;"/>
+  <circle class="rgb-bulb" cx="278" cy="224" r="3.6" fill="#FF5468" style="--dur:4.85s;--delay:-0.0s;"/>
+  <circle cx="277.2" cy="223.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="124" cy="266" r="11" fill="#5CAEFF" style="--dur:4.04s;--delay:-4.16s;"/>
+  <circle class="rgb-bulb" cx="124" cy="266" r="3.6" fill="#5CAEFF" style="--dur:4.04s;--delay:-4.16s;"/>
+  <circle cx="123.2" cy="265.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="154" cy="274" r="11" fill="#57E298" style="--dur:3.55s;--delay:-1.99s;"/>
+  <circle class="rgb-bulb" cx="154" cy="274" r="3.6" fill="#57E298" style="--dur:3.55s;--delay:-1.99s;"/>
+  <circle cx="153.2" cy="273.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="186" cy="282" r="11" fill="#FF7DC6" style="--dur:3.42s;--delay:-2.44s;"/>
+  <circle class="rgb-bulb" cx="186" cy="282" r="3.6" fill="#FF7DC6" style="--dur:3.42s;--delay:-2.44s;"/>
+  <circle cx="185.2" cy="281.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="218" cy="276" r="11" fill="#BA7EFF" style="--dur:5.05s;--delay:-1.33s;"/>
+  <circle class="rgb-bulb" cx="218" cy="276" r="3.6" fill="#BA7EFF" style="--dur:5.05s;--delay:-1.33s;"/>
+  <circle cx="217.2" cy="275.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="246" cy="286" r="11" fill="#FFDCA0" style="--dur:4.22s;--delay:-4.39s;"/>
+  <circle class="rgb-bulb" cx="246" cy="286" r="3.6" fill="#FFDCA0" style="--dur:4.22s;--delay:-4.39s;"/>
+  <circle cx="245.2" cy="285.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="276" cy="270" r="11" fill="#FF5468" style="--dur:4.59s;--delay:-2.86s;"/>
+  <circle class="rgb-bulb" cx="276" cy="270" r="3.6" fill="#FF5468" style="--dur:4.59s;--delay:-2.86s;"/>
+  <circle cx="275.2" cy="269.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="298" cy="264" r="11" fill="#5CAEFF" style="--dur:3.78s;--delay:-2.71s;"/>
+  <circle class="rgb-bulb" cx="298" cy="264" r="3.6" fill="#5CAEFF" style="--dur:3.78s;--delay:-2.71s;"/>
+  <circle cx="297.2" cy="263.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="104" cy="316" r="11" fill="#57E298" style="--dur:4.24s;--delay:-2.26s;"/>
+  <circle class="rgb-bulb" cx="104" cy="316" r="3.6" fill="#57E298" style="--dur:4.24s;--delay:-2.26s;"/>
+  <circle cx="103.2" cy="315.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="138" cy="326" r="11" fill="#FF7DC6" style="--dur:2.93s;--delay:-2.22s;"/>
+  <circle class="rgb-bulb" cx="138" cy="326" r="3.6" fill="#FF7DC6" style="--dur:2.93s;--delay:-2.22s;"/>
+  <circle cx="137.2" cy="325.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="170" cy="336" r="11" fill="#BA7EFF" style="--dur:4.7s;--delay:-1.8s;"/>
+  <circle class="rgb-bulb" cx="170" cy="336" r="3.6" fill="#BA7EFF" style="--dur:4.7s;--delay:-1.8s;"/>
+  <circle cx="169.2" cy="335.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="206" cy="326" r="11" fill="#FFDCA0" style="--dur:3.97s;--delay:-0.37s;"/>
+  <circle class="rgb-bulb" cx="206" cy="326" r="3.6" fill="#FFDCA0" style="--dur:3.97s;--delay:-0.37s;"/>
+  <circle cx="205.2" cy="325.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="240" cy="336" r="11" fill="#FF5468" style="--dur:3.32s;--delay:-2.61s;"/>
+  <circle class="rgb-bulb" cx="240" cy="336" r="3.6" fill="#FF5468" style="--dur:3.32s;--delay:-2.61s;"/>
+  <circle cx="239.2" cy="335.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="274" cy="324" r="11" fill="#5CAEFF" style="--dur:5.19s;--delay:-2.34s;"/>
+  <circle class="rgb-bulb" cx="274" cy="324" r="3.6" fill="#5CAEFF" style="--dur:5.19s;--delay:-2.34s;"/>
+  <circle cx="273.2" cy="323.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="308" cy="322" r="11" fill="#57E298" style="--dur:4.05s;--delay:-4.39s;"/>
+  <circle class="rgb-bulb" cx="308" cy="322" r="3.6" fill="#57E298" style="--dur:4.05s;--delay:-4.39s;"/>
+  <circle cx="307.2" cy="321.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="324" cy="336" r="11" fill="#FF7DC6" style="--dur:3.23s;--delay:-3.92s;"/>
+  <circle class="rgb-bulb" cx="324" cy="336" r="3.6" fill="#FF7DC6" style="--dur:3.23s;--delay:-3.92s;"/>
+  <circle cx="323.2" cy="335.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="92" cy="378" r="11" fill="#BA7EFF" style="--dur:2.74s;--delay:-1.33s;"/>
+  <circle class="rgb-bulb" cx="92" cy="378" r="3.6" fill="#BA7EFF" style="--dur:2.74s;--delay:-1.33s;"/>
+  <circle cx="91.2" cy="377.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="126" cy="386" r="11" fill="#FFDCA0" style="--dur:5.08s;--delay:-4.04s;"/>
+  <circle class="rgb-bulb" cx="126" cy="386" r="3.6" fill="#FFDCA0" style="--dur:5.08s;--delay:-4.04s;"/>
+  <circle cx="125.2" cy="385.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="162" cy="394" r="11" fill="#FF5468" style="--dur:4.34s;--delay:-2.38s;"/>
+  <circle class="rgb-bulb" cx="162" cy="394" r="3.6" fill="#FF5468" style="--dur:4.34s;--delay:-2.38s;"/>
+  <circle cx="161.2" cy="393.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="192" cy="384" r="11" fill="#5CAEFF" style="--dur:3.95s;--delay:-3.47s;"/>
+  <circle class="rgb-bulb" cx="192" cy="384" r="3.6" fill="#5CAEFF" style="--dur:3.95s;--delay:-3.47s;"/>
+  <circle cx="191.2" cy="383.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="226" cy="392" r="11" fill="#57E298" style="--dur:5.08s;--delay:-1.68s;"/>
+  <circle class="rgb-bulb" cx="226" cy="392" r="3.6" fill="#57E298" style="--dur:5.08s;--delay:-1.68s;"/>
+  <circle cx="225.2" cy="391.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="258" cy="386" r="11" fill="#FF7DC6" style="--dur:3.88s;--delay:-2.39s;"/>
+  <circle class="rgb-bulb" cx="258" cy="386" r="3.6" fill="#FF7DC6" style="--dur:3.88s;--delay:-2.39s;"/>
+  <circle cx="257.2" cy="385.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="292" cy="388" r="11" fill="#BA7EFF" style="--dur:5.2s;--delay:-0.06s;"/>
+  <circle class="rgb-bulb" cx="292" cy="388" r="3.6" fill="#BA7EFF" style="--dur:5.2s;--delay:-0.06s;"/>
+  <circle cx="291.2" cy="387.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="322" cy="380" r="11" fill="#FFDCA0" style="--dur:4.13s;--delay:-1.98s;"/>
+  <circle class="rgb-bulb" cx="322" cy="380" r="3.6" fill="#FFDCA0" style="--dur:4.13s;--delay:-1.98s;"/>
+  <circle cx="321.2" cy="379.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="114" cy="418" r="11" fill="#FF5468" style="--dur:4.48s;--delay:-3.12s;"/>
+  <circle class="rgb-bulb" cx="114" cy="418" r="3.6" fill="#FF5468" style="--dur:4.48s;--delay:-3.12s;"/>
+  <circle cx="113.2" cy="417.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="174" cy="418" r="11" fill="#5CAEFF" style="--dur:4.84s;--delay:-2.24s;"/>
+  <circle class="rgb-bulb" cx="174" cy="418" r="3.6" fill="#5CAEFF" style="--dur:4.84s;--delay:-2.24s;"/>
+  <circle cx="173.2" cy="417.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="214" cy="416" r="11" fill="#57E298" style="--dur:3.94s;--delay:-0.52s;"/>
+  <circle class="rgb-bulb" cx="214" cy="416" r="3.6" fill="#57E298" style="--dur:3.94s;--delay:-0.52s;"/>
+  <circle cx="213.2" cy="415.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="248" cy="420" r="11" fill="#FF7DC6" style="--dur:3.81s;--delay:-3.18s;"/>
+  <circle class="rgb-bulb" cx="248" cy="420" r="3.6" fill="#FF7DC6" style="--dur:3.81s;--delay:-3.18s;"/>
+  <circle cx="247.2" cy="419.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="302" cy="416" r="11" fill="#BA7EFF" style="--dur:3.35s;--delay:-4.35s;"/>
+  <circle class="rgb-bulb" cx="302" cy="416" r="3.6" fill="#BA7EFF" style="--dur:3.35s;--delay:-4.35s;"/>
+  <circle cx="301.2" cy="415.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="344" cy="418" r="11" fill="#FFDCA0" style="--dur:4.44s;--delay:-1.81s;"/>
+  <circle class="rgb-bulb" cx="344" cy="418" r="3.6" fill="#FFDCA0" style="--dur:4.44s;--delay:-1.81s;"/>
+  <circle cx="343.2" cy="417.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle class="rgb-halo" cx="74" cy="414" r="11" fill="#FF5468" style="--dur:3.88s;--delay:-2.15s;"/>
+  <circle class="rgb-bulb" cx="74" cy="414" r="3.6" fill="#FF5468" style="--dur:3.88s;--delay:-2.15s;"/>
+  <circle cx="73.2" cy="413.1" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <g transform="translate(210 46)">
+    <circle class="star-aura" cx="0" cy="0" r="46" fill="url(#starHaloGrad)"/>
+    <path d="M0 -34 L6 -10 L30 -3 L10 6 L16 28 L0 14 L-16 28 L-10 6 L-30 -3 L-6 -10 Z" fill="url(#starGold)" stroke="#FFFDF5" stroke-width="1"/>
+    <path d="M0 -22 L4 -5 L20 0 L4 5 L0 22 L-4 5 L-20 0 L-4 -5 Z" fill="#FFFDF4" opacity="0.9"/>
+  </g>
+</svg>
+        </div>
+
+        <!-- EXACTLY THREE INTERACTIVE GIFT BOXES -->
+        <div class="gifts-cluster" role="group" aria-label="Three Christmas gift boxes">
+          <button
+            type="button"
+            class="gift-spot"
+            data-gift-id="gift-1"
+            style="--g-delay: 0s;"
+            aria-label="Open Gift One — Champagne Gold Gift Box"
+          >
+            <svg viewBox="0 0 120 112" width="120" height="112" aria-hidden="true">
+  <ellipse cx="60" cy="99" rx="46" ry="9" fill="#070414" opacity="0.62"/>
+  <!-- Left Front Face -->
+  <path d="M18 46 L60 66 L60 100 L18 82 Z" fill="#E9C987" stroke="rgba(255,244,222,0.22)" stroke-width="0.8"/>
+  <!-- Right Front Face -->
+  <path d="M60 66 L102 46 L102 82 L60 100 Z" fill="#BC9144" stroke="rgba(255,244,222,0.16)" stroke-width="0.8"/>
+  <!-- Lid Left & Right Overhang -->
+  <path d="M13 38 L60 58 L60 68 L13 48 Z" fill="#E9C987" stroke="rgba(255,244,222,0.3)" stroke-width="0.8"/>
+  <path d="M60 58 L107 38 L107 48 L60 68 Z" fill="#BC9144" stroke="rgba(255,244,222,0.25)" stroke-width="0.8"/>
+  <!-- Lid Top Face -->
+  <path d="M13 38 L60 19 L107 38 L60 58 Z" fill="#F6DDA3" stroke="rgba(255,244,222,0.45)" stroke-width="0.9"/>
+  <!-- Satin Vertical Ribbons -->
+  <path d="M35 53 L44 57 L44 93 L35 89 Z" fill="#6B3E91"/>
+  <path d="M76 57 L85 53 L85 89 L76 93 Z" fill="#442263"/>
+  <!-- Cross Ribbons Across Top -->
+  <path d="M33 29 L43 25 L88 46 L78 50 Z" fill="#A88BD2" opacity="0.95"/>
+  <path d="M77 25 L87 29 L42 50 L32 46 Z" fill="#6B3E91"/>
+  <!-- Lush Layered Bow -->
+  <g transform="translate(60 32)">
+    <path d="M-2 2 C-18 -18, -32 -10, -24 6 C-18 14, -6 10, -2 2 Z" fill="#6B3E91" stroke="#442263" stroke-width="0.8"/>
+    <path d="M2 2 C18 -18, 32 -10, 24 6 C18 14, 6 10, 2 2 Z" fill="#A88BD2" stroke="#442263" stroke-width="0.8"/>
+    <path d="M-3 4 C-14 14, -18 22, -22 25 L-11 22 C-8 16, -4 10, -1 5 Z" fill="#442263"/>
+    <path d="M3 4 C14 14, 18 22, 22 25 L11 22 C8 16, 4 10, 1 5 Z" fill="#6B3E91"/>
+    <ellipse cx="0" cy="3" rx="7.5" ry="6" fill="#A88BD2" stroke="#442263" stroke-width="0.8"/>
+  </g>
+</svg>
+            <span class="gift-tag">Gift One</span>
+          </button>
+
+          <button
+            type="button"
+            class="gift-spot"
+            data-gift-id="gift-2"
+            style="--g-delay: 1.2s;"
+            aria-label="Open Gift Two — Burgundy Red Gift Box"
+          >
+            <svg viewBox="0 0 120 112" width="120" height="112" aria-hidden="true">
+  <ellipse cx="60" cy="99" rx="46" ry="9" fill="#070414" opacity="0.62"/>
+  <!-- Left Front Face -->
+  <path d="M18 46 L60 66 L60 100 L18 82 Z" fill="#8F223D" stroke="rgba(255,244,222,0.22)" stroke-width="0.8"/>
+  <!-- Right Front Face -->
+  <path d="M60 66 L102 46 L102 82 L60 100 Z" fill="#5E1428" stroke="rgba(255,244,222,0.16)" stroke-width="0.8"/>
+  <!-- Lid Left & Right Overhang -->
+  <path d="M13 38 L60 58 L60 68 L13 48 Z" fill="#8F223D" stroke="rgba(255,244,222,0.3)" stroke-width="0.8"/>
+  <path d="M60 58 L107 38 L107 48 L60 68 Z" fill="#5E1428" stroke="rgba(255,244,222,0.25)" stroke-width="0.8"/>
+  <!-- Lid Top Face -->
+  <path d="M13 38 L60 19 L107 38 L60 58 Z" fill="#B63858" stroke="rgba(255,244,222,0.45)" stroke-width="0.9"/>
+  <!-- Satin Vertical Ribbons -->
+  <path d="M35 53 L44 57 L44 93 L35 89 Z" fill="#E9C987"/>
+  <path d="M76 57 L85 53 L85 89 L76 93 Z" fill="#B28435"/>
+  <!-- Cross Ribbons Across Top -->
+  <path d="M33 29 L43 25 L88 46 L78 50 Z" fill="#FFF0C8" opacity="0.95"/>
+  <path d="M77 25 L87 29 L42 50 L32 46 Z" fill="#E9C987"/>
+  <!-- Lush Layered Bow -->
+  <g transform="translate(60 32)">
+    <path d="M-2 2 C-18 -18, -32 -10, -24 6 C-18 14, -6 10, -2 2 Z" fill="#E9C987" stroke="#B28435" stroke-width="0.8"/>
+    <path d="M2 2 C18 -18, 32 -10, 24 6 C18 14, 6 10, 2 2 Z" fill="#FFF0C8" stroke="#B28435" stroke-width="0.8"/>
+    <path d="M-3 4 C-14 14, -18 22, -22 25 L-11 22 C-8 16, -4 10, -1 5 Z" fill="#B28435"/>
+    <path d="M3 4 C14 14, 18 22, 22 25 L11 22 C8 16, 4 10, 1 5 Z" fill="#E9C987"/>
+    <ellipse cx="0" cy="3" rx="7.5" ry="6" fill="#FFF0C8" stroke="#B28435" stroke-width="0.8"/>
+  </g>
+</svg>
+            <span class="gift-tag">Gift Two</span>
+          </button>
+
+          <button
+            type="button"
+            class="gift-spot"
+            data-gift-id="gift-3"
+            style="--g-delay: 2.3s;"
+            aria-label="Open Gift Three — Royal Purple Gift Box"
+          >
+            <svg viewBox="0 0 120 112" width="120" height="112" aria-hidden="true">
+  <ellipse cx="60" cy="99" rx="46" ry="9" fill="#070414" opacity="0.62"/>
+  <!-- Left Front Face -->
+  <path d="M18 46 L60 66 L60 100 L18 82 Z" fill="#5B3E88" stroke="rgba(255,244,222,0.22)" stroke-width="0.8"/>
+  <!-- Right Front Face -->
+  <path d="M60 66 L102 46 L102 82 L60 100 Z" fill="#3B245E" stroke="rgba(255,244,222,0.16)" stroke-width="0.8"/>
+  <!-- Lid Left & Right Overhang -->
+  <path d="M13 38 L60 58 L60 68 L13 48 Z" fill="#5B3E88" stroke="rgba(255,244,222,0.3)" stroke-width="0.8"/>
+  <path d="M60 58 L107 38 L107 48 L60 68 Z" fill="#3B245E" stroke="rgba(255,244,222,0.25)" stroke-width="0.8"/>
+  <!-- Lid Top Face -->
+  <path d="M13 38 L60 19 L107 38 L60 58 Z" fill="#805FB4" stroke="rgba(255,244,222,0.45)" stroke-width="0.9"/>
+  <!-- Satin Vertical Ribbons -->
+  <path d="M35 53 L44 57 L44 93 L35 89 Z" fill="#E9C987"/>
+  <path d="M76 57 L85 53 L85 89 L76 93 Z" fill="#B58636"/>
+  <!-- Cross Ribbons Across Top -->
+  <path d="M33 29 L43 25 L88 46 L78 50 Z" fill="#FFDCA0" opacity="0.95"/>
+  <path d="M77 25 L87 29 L42 50 L32 46 Z" fill="#E9C987"/>
+  <!-- Lush Layered Bow -->
+  <g transform="translate(60 32)">
+    <path d="M-2 2 C-18 -18, -32 -10, -24 6 C-18 14, -6 10, -2 2 Z" fill="#E9C987" stroke="#B58636" stroke-width="0.8"/>
+    <path d="M2 2 C18 -18, 32 -10, 24 6 C18 14, 6 10, 2 2 Z" fill="#FFDCA0" stroke="#B58636" stroke-width="0.8"/>
+    <path d="M-3 4 C-14 14, -18 22, -22 25 L-11 22 C-8 16, -4 10, -1 5 Z" fill="#B58636"/>
+    <path d="M3 4 C14 14, 18 22, 22 25 L11 22 C8 16, 4 10, 1 5 Z" fill="#E9C987"/>
+    <ellipse cx="0" cy="3" rx="7.5" ry="6" fill="#FFDCA0" stroke="#B58636" stroke-width="0.8"/>
+  </g>
+</svg>
+            <span class="gift-tag">Gift Three</span>
+          </button>
+        </div>
+
+        <!-- ONE DECORATED CHRISTMAS MAILBOX -->
+        <button
+          type="button"
+          id="mailboxBtn"
+          class="mailbox-spot"
+          aria-label="Open decorated Christmas mailbox to read your letter"
+        >
+          <svg viewBox="0 0 110 148" width="110" height="148" aria-hidden="true">
+  <ellipse cx="55" cy="140" rx="34" ry="7" fill="#070414" opacity="0.62"/>
+  <!-- Wooden post -->
+  <rect x="47" y="76" width="16" height="64" rx="2" fill="#4A2D1E" stroke="#28160D" stroke-width="1"/>
+  <rect x="49" y="76" width="5" height="62" fill="#633D29" opacity="0.55"/>
+  <!-- Gold scroll support bracket -->
+  <path d="M47 92 C32 92, 28 76, 36 74" fill="none" stroke="#E9C987" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Snow mound at post base -->
+  <ellipse cx="55" cy="138" rx="24" ry="6" fill="#DDD3F2" opacity="0.9"/>
+  <!-- Arched Mailbox Body (purple/burgundy enamel) -->
+  <path d="M24 76 L24 46 C24 22, 82 22, 82 46 L82 76 Z" fill="#5A2347" stroke="#E9C987" stroke-width="2"/>
+  <path d="M24 76 L24 46 C24 28, 42 26, 42 46 L42 76 Z" fill="#7D3054" stroke="#E9C987" stroke-width="1.4"/>
+  <!-- Tiny holly wreath on side -->
+  <circle cx="62" cy="56" r="10.5" fill="none" stroke="#2B593B" stroke-width="4.5"/>
+  <circle cx="62" cy="46" r="2.6" fill="#C7344E"/>
+  <circle cx="59" cy="47" r="2.1" fill="#E9C987"/>
+  <!-- Red metal flag -->
+  <line x1="78" y1="62" x2="78" y2="38" stroke="#D93A52" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 38 L92 38 L92 48 L78 48 Z" fill="#D93A52" stroke="#FFDCA0" stroke-width="0.9"/>
+  <circle cx="78" cy="62" r="3" fill="#E9C987"/>
+  <!-- Thick snow cap draping mailbox roof -->
+  <path d="M20 44 C20 18, 86 18, 86 44 Q74 49 62 42 Q48 49 36 42 Q26 48 20 44 Z" fill="#F7F4FF" opacity="0.95"/>
+  <!-- Gold knob on front door -->
+  <circle cx="33" cy="54" r="2.6" fill="#FFDCA0"/>
+</svg>
+          <span id="mailboxBadge" class="mailbox-badge">Read Letter</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle Bottom Progress Pill -->
+    <footer class="world-dock">
+      <div id="progressPill" class="progress-pill" aria-label="Discovery progress">
+        <span class="progress-dot-group">
+          <span class="progress-dot" data-progress-gift="1"></span>
+          <span class="progress-dot" data-progress-gift="2"></span>
+          <span class="progress-dot" data-progress-gift="3"></span>
+          <span id="progressGiftText">0/3 Gifts</span>
+        </span>
+        <span class="progress-sep" aria-hidden="true"></span>
+        <span class="progress-dot-group">
+          <span class="progress-dot" id="progressLetterDot"></span>
+          <span id="progressLetterText">Letter</span>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== 3. DEDICATED 3D GIFT BOX MODAL ==================== -->
+  <div
+    id="giftModal"
+    class="gift-modal"
+    data-theme="gold"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="giftModalLabel"
+  >
+    <div class="gift-modal-topbar">
+      <span id="giftModalLabel" class="gift-modal-label">Champagne Gold Gift Box</span>
+      <button type="button" id="giftModalClose" class="close-btn" aria-label="Close gift view">&times;</button>
+    </div>
+
+    <div class="gift-stage">
+      <!-- 3D Elevated Perspective Gift Box -->
+      <div class="box-scene" aria-hidden="true">
+        <div class="box-cube">
+          <div class="box-base">
+            <div class="box-inner-glow"></div>
+          </div>
+
+          <div class="box-wall wall-front"><div class="box-wall-inner"></div></div>
+          <div class="box-wall wall-back"><div class="box-wall-inner"></div></div>
+          <div class="box-wall wall-left"><div class="box-wall-inner"></div></div>
+          <div class="box-wall wall-right"><div class="box-wall-inner"></div></div>
+
+          <div class="box-lid">
+            <div class="lid-top">
+              <div class="lid-ribbon lid-ribbon-v"></div>
+              <div class="lid-ribbon lid-ribbon-h"></div>
+            </div>
+            <div class="lid-skirt skirt-front"></div>
+            <div class="lid-skirt skirt-back"></div>
+            <div class="lid-skirt skirt-left"></div>
+            <div class="lid-skirt skirt-right"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rising Golden Bloom & Particle Burst -->
+      <div class="box-burst-glow" aria-hidden="true"></div>
+      <div id="giftParticles" class="gift-particles" aria-hidden="true"></div>
+
+      <!-- Draggable Satin Bow Handle (Pointer Events + Tap/Keyboard Fallback) -->
+      <div class="bow-handle-layer">
+        <button
+          type="button"
+          id="bowHandle"
+          class="bow-handle"
+          aria-label="Pull or tap the satin ribbon bow to unwrap your gift"
+        >
+          <svg viewBox="0 0 140 110" width="140" height="110" aria-hidden="true">
+            <defs>
+              <linearGradient id="bowGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF0C8" />
+                <stop offset="50%" stop-color="#E9C987" />
+                <stop offset="100%" stop-color="#9E7128" />
+              </linearGradient>
+            </defs>
+            <path class="bow-tail-l" d="M62 56 C44 74, 34 86, 20 98 L40 94 C50 82, 58 68, 66 58 Z" fill="url(#bowGrad)" stroke="#6D4B16" stroke-width="1" />
+            <path class="bow-tail-r" d="M78 56 C96 74, 106 86, 120 98 L100 94 C90 82, 82 68, 74 58 Z" fill="url(#bowGrad)" stroke="#6D4B16" stroke-width="1" />
+            <path class="bow-loop-l" d="M66 50 C42 12, 8 22, 16 52 C22 72, 50 64, 66 52 Z" fill="url(#bowGrad)" stroke="#6D4B16" stroke-width="1.2" />
+            <path class="bow-loop-r" d="M74 50 C98 12, 132 22, 124 52 C118 72, 90 64, 74 52 Z" fill="url(#bowGrad)" stroke="#6D4B16" stroke-width="1.2" />
+            <ellipse class="bow-knot" cx="70" cy="52" rx="14" ry="11" fill="#FFF0C8" stroke="#6D4B16" stroke-width="1.2" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Portrait Poster Display -->
+      <div class="poster-stage">
+        <div class="poster-frame">
+          <img id="posterImg" class="poster-img" src="./assets/posters/poster-1.jpg" alt="" />
+          <div id="posterFallback" class="poster-fallback is-hidden">
+            <span aria-hidden="true">&#10022;</span>
+            <h3>Poster Image Missing</h3>
+            <p>Add your portrait JPG file to:</p>
+            <code id="posterMissingPath">assets/posters/poster-1.jpg</code>
+          </div>
+        </div>
+        <div class="poster-caption">
+          <h2 id="posterTitle" class="poster-title"></h2>
+          <p id="posterDesc" class="poster-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Controls (Unwrap prompt OR Save Poster controls) -->
+    <div class="gift-controls">
+      <div class="unwrap-controls">
+        <p class="unwrap-instruction">Pull the ribbon to unwrap your gift.</p>
+        <div class="drag-meter" aria-hidden="true"><div id="dragMeterFill" class="drag-meter-fill"></div></div>
+        <button type="button" id="untieFallbackBtn" class="glass-btn" style="margin-top:8px;">
+          Tap to untie ribbon
+        </button>
+      </div>
+
+      <div class="poster-actions-wrap">
+        <div class="poster-actions">
+          <button type="button" id="savePosterBtn" class="gold-btn">Save Poster (PNG)</button>
+          <a id="openFullPosterLink" class="glass-btn" href="./assets/posters/poster-1.jpg" target="_blank" rel="noopener">Open Full Image</a>
+        </div>
+        <p id="savePosterNote" class="save-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MAILBOX OPENING MODAL ==================== -->
+  <div
+    id="mailboxModal"
+    class="mailbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="mailboxModalTitle"
+  >
+    <div class="mailbox-modal-top">
+      <span id="mailboxModalTitle" class="mailbox-modal-title">Christmas Mailbox</span>
+      <button type="button" id="mailboxModalClose" class="close-btn" aria-label="Close mailbox">&times;</button>
+    </div>
+
+    <div class="mailbox-stage-box">
+      <svg class="mailbox-big-svg" viewBox="0 0 240 280" width="240" height="280" aria-hidden="true">
+  <defs>
+    <linearGradient id="mbBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6F2B56"/>
+      <stop offset="45%" stop-color="#4F1E42"/>
+      <stop offset="100%" stop-color="#351232"/>
+    </linearGradient>
+    <linearGradient id="mbFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A3459"/>
+      <stop offset="100%" stop-color="#4D1936"/>
+    </linearGradient>
+    <radialGradient id="mbInnerGlow" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="45%" stop-color="#FFDCA0" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#E9C987" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="264" rx="68" ry="12" fill="#060312" opacity="0.65"/>
+  <!-- Wooden post -->
+  <rect x="104" y="156" width="32" height="106" rx="4" fill="#4D2F20" stroke="#24130B" stroke-width="1.5"/>
+  <rect x="110" y="158" width="8" height="102" fill="#6E4530" opacity="0.5"/>
+  <path d="M104 188 C74 188, 68 158, 86 154" fill="none" stroke="#E9C987" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="120" cy="260" rx="52" ry="11" fill="#DDD3F2" opacity="0.9"/>
+  <!-- Main arched body -->
+  <path d="M52 156 L52 94 C52 46, 186 46, 186 94 L186 156 Z" fill="url(#mbBody)" stroke="#E9C987" stroke-width="3"/>
+  <!-- Openable interior darkness + warm golden glow -->
+  <path d="M56 152 L56 96 C56 54, 118 54, 118 96 L118 152 Z" fill="#1F0D20"/>
+  <ellipse class="mbox-glow" cx="87" cy="112" rx="48" ry="52" fill="url(#mbInnerGlow)"/>
+  <!-- Swinging front arched door -->
+  <g class="mbox-door">
+    <path d="M54 155 L54 96 C54 52, 120 52, 120 96 L120 155 Z" fill="url(#mbFront)" stroke="#E9C987" stroke-width="2.5"/>
+    <path d="M62 147 L62 98 C62 64, 112 64, 112 98 L112 147 Z" fill="none" stroke="rgba(255,220,160,0.45)" stroke-width="1.2"/>
+    <circle cx="87" cy="76" r="4.5" fill="#FFDCA0" stroke="#7A5218" stroke-width="1"/>
+  </g>
+  <!-- Decorative wreath on mailbox side -->
+  <g transform="translate(152 118)">
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#2D5E3E" stroke-width="9"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#47805A" stroke-width="3" stroke-dasharray="5 9"/>
+    <circle cx="0" cy="-21" r="4.5" fill="#D1324B"/>
+    <circle cx="-6" cy="-19" r="3.5" fill="#B6253C"/>
+    <circle cx="6" cy="-19" r="3.5" fill="#B6253C"/>
+    <circle cx="-18" cy="10" r="3.2" fill="#E9C987"/>
+    <circle cx="18" cy="10" r="3.2" fill="#E9C987"/>
+  </g>
+  <!-- Pivoting Red Metal Flag -->
+  <g class="mbox-flag">
+    <line x1="184" y1="136" x2="184" y2="82" stroke="#D93A52" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M184 82 L214 82 L214 102 L184 102 Z" fill="#D93A52" stroke="#FFDCA0" stroke-width="1.4"/>
+    <circle cx="184" cy="136" r="6" fill="#E9C987" stroke="#7A5218" stroke-width="1.2"/>
+  </g>
+  <!-- Snow cap draped on top -->
+  <path d="M44 92 C44 40, 194 40, 194 92 Q170 100 144 88 Q116 102 88 88 Q62 98 44 92 Z" fill="#F7F4FF" opacity="0.96"/>
+</svg>
+      <button type="button" id="emergingLetterBtn" class="emerging-letter-btn">
+        <img class="emerging-letter-seal" src="./assets/illustrations/wax-seal.svg" alt="" width="40" height="40" />
+        <div class="emerging-letter-kicker">Special Delivery</div>
+        <div class="emerging-letter-title">For You</div>
+        <div class="emerging-letter-cta">Tap to open letter &rarr;</div>
+      </button>
+    </div>
+    <p id="mailboxHint" class="mailbox-hint">Opening the mailbox&hellip;</p>
+  </div>
+
+  <!-- ==================== 5. SCROLLABLE PARCHMENT LETTER ==================== -->
+  <div
+    id="letterOverlay"
+    class="letter-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="letterMainTitle"
+  >
+    <div class="letter-topbar">
+      <span class="letter-topbar-label">
+        <span>&#10022;</span>
+        <span>A Christmas Letter</span>
+      </span>
+      <span class="letter-scroll-hint">Scroll to read</span>
+      <button type="button" id="letterCloseTop" class="close-btn" aria-label="Close Christmas letter">&times;</button>
+    </div>
+
+    <div id="letterScroller" class="letter-scroller">
+      <div class="parchment-wrap">
+        <div class="scroll-rod" aria-hidden="true"></div>
+
+        <article class="parchment-sheet">
+          <div class="parchment-border" aria-hidden="true"></div>
+
+          <!-- Corner Holly & Gold Filigree Flourishes -->
+          <img class="corner-orn corner-tl" src="./assets/illustrations/holly-corner.svg" alt="" aria-hidden="true" />
+          <img class="corner-orn corner-tr" src="./assets/illustrations/holly-corner.svg" alt="" aria-hidden="true" />
+          <img class="corner-orn corner-bl" src="./assets/illustrations/holly-corner.svg" alt="" aria-hidden="true" />
+          <img class="corner-orn corner-br" src="./assets/illustrations/holly-corner.svg" alt="" aria-hidden="true" />
+
+          <div class="parchment-layout">
+            <!-- Left Decorative Christmas Typography Rail -->
+            <aside class="side-rail side-rail-left" aria-hidden="true">
+              <img class="rail-flake" src="./assets/illustrations/snowflake.svg" alt="" />
+              <span class="rail-line"></span>
+              <span class="rail-word">No&euml;l</span>
+              <span class="rail-star">&#10022;</span>
+              <span class="rail-line"></span>
+              <span class="rail-word">Starlight</span>
+              <img class="rail-flake" src="./assets/illustrations/snowflake.svg" alt="" />
+              <span class="rail-line"></span>
+              <span class="rail-word">Winter</span>
+              <span class="rail-star">&#10022;</span>
+              <span class="rail-line"></span>
+              <span class="rail-word">Magic</span>
+              <img class="rail-flake" src="./assets/illustrations/snowflake.svg" alt="" />
+            </aside>
+
+            <!-- Main Letter Body (populated cleanly from js/letter.js) -->
+            <div class="letter-body">
+              <div class="letter-header">
+                <div id="letterEyebrow" class="letter-date-kicker"></div>
+                <h2 id="letterMainTitle" class="letter-main-title">A Christmas Letter</h2>
+                <div class="letter-divider" aria-hidden="true">&#10022;</div>
+              </div>
+
+              <div id="letterParagraphs" class="letter-paragraphs"></div>
+
+              <div class="letter-closing">
+                <div class="letter-divider" aria-hidden="true">&#10022; &#10022;</div>
+                <p id="letterSignOff" class="letter-signoff"></p>
+                <p id="letterSignature" class="letter-signature"></p>
+                <div class="letter-closing-art">
+                  <img class="letter-lantern-icon" src="./assets/illustrations/lantern.svg" alt="" aria-hidden="true" />
+                  <span id="letterOrnamentNote" class="letter-ornament-tag"></span>
+                </div>
+                <div class="letter-end-actions">
+                  <button type="button" id="letterCloseEnd" class="letter-end-close">Return to the Christmas World</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Decorative Christmas Typography Rail -->
+            <aside class="side-rail side-rail-right" aria-hidden="true">
+              <img class="rail-flake" src="./assets/illustrations/snowflake.svg" alt="" />
+              <span class="rail-line"></span>
+              <span class="rail-word">Lanterns</span>
+              <span class="rail-star">&#10022;</span>
+              <span class="rail-line"></span>
+              <span class="rail-word">Wishes</span>
+              <img class="rail-flake" src="./assets/illustrations/snowflake.svg" alt="" />
+              <span class="rail-line"></span>
+              <span class="rail-word">Dec 25</span>
+              <span class="rail-star">&#10022;</span>
+              <span class="rail-line"></span>
+              <span class="rail-word">No&euml;l</span>
+              <img class="rail-flake" src="./assets/illustrations/snowflake.svg" alt="" />
+            </aside>
+          </div>
+        </article>
+
+        <div class="scroll-rod" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Vanilla JS Modules (order matters: data configs first) -->
+  <script src="./js/posters.js" defer></script>
+  <script src="./js/letter.js" defer></script>
+  <script src="./js/music.js" defer></script>
+  <script src="./js/invitation.js" defer></script>
+  <script src="./js/gift-boxes.js" defer></script>
+  <script src="./js/mailbox.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
